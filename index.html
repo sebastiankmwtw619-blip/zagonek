@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Zagonek</title>
+  <meta name="description" content="Zagonek — mała gra farmerska: siej, zbieraj, hoduj zwierzęta, gotuj i realizuj zamówienia sąsiadów.">
+  <meta name="theme-color" content="#5E9E3A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Zagonek">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon-32.png" sizes="32x32">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header id="top">
+    <div class="brand" data-act="menu" title="Menu">
+      <img src="icon.svg" alt="" width="34" height="34">
+      <span>Zagonek</span>
+    </div>
+    <div class="stats">
+      <div class="coins"><span class="ico">🪙</span><b id="coins">0</b></div>
+      <div class="lvl" data-act="levelinfo">
+        <div class="lvl-num" id="lvl">1</div>
+        <div class="xpbar"><i id="xpfill"></i></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="view"></main>
+  <div id="dock" hidden></div>
+
+  <nav id="tabs">
+    <button data-tab="pole" class="on"><span>🌱</span>Pole</button>
+    <button data-tab="zagroda"><span>🐔</span>Zagroda</button>
+    <button data-tab="kuchnia"><span>🍳</span>Kuchnia</button>
+    <button data-tab="zamowienia"><span>📜</span>Zamówienia<em id="ordBadge"></em></button>
+    <button data-tab="spichlerz"><span>🧺</span>Spichlerz</button>
+  </nav>
+
+  <div id="modal" hidden></div>
+  <div id="toast"></div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
