@@ -1,5 +1,5 @@
 // Service worker: gra działa bez internetu.
-const CACHE = 'zagonek-v1';
+const CACHE = 'zagonek-v2';
 const SHELL = [
   './', './index.html', './app.css', './app.js', './manifest.webmanifest', './icon.svg',
   './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './favicon-32.png',

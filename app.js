@@ -87,7 +87,10 @@ function load() {
   G = freshState();
   return true;
 }
-function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(G)); } catch (e) { /* brak miejsca */ } }
+function save() {
+  try { G.savedAt = Date.now(); localStorage.setItem(SAVE_KEY, JSON.stringify(G)); return true; }
+  catch (e) { return false; /* brak miejsca lub tryb prywatny */ }
+}
 
 /* ---------------- pomocnicze ---------------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -560,6 +563,7 @@ function menu() {
       <li>Zamówienia sąsiadów płacą najwięcej i dają najwięcej XP.</li>
       <li>Wszystko rośnie i dojrzewa też wtedy, gdy gra jest zamknięta.</li>
     </ul>
+    <p><b>Zapis gry</b></p><ul><li>Gra zapisuje się sama po każdym ruchu, co 10 sekund i przy wyjściu.${G.savedAt ? ` Ostatni zapis: ${new Date(G.savedAt).toLocaleTimeString('pl-PL')}.` : ''}</li></ul>
     <p><b>Statystyki</b></p><ul>
       <li>Zbiory: ${s.harvests} · Produkty zwierząt: ${s.animalGoods} · Dania: ${s.cooked}</li>
       <li>Zamówienia: ${s.orders} · Sprzedane sztuki: ${s.sold}</li>
@@ -632,7 +636,13 @@ document.addEventListener('click', (ev) => {
   }
 });
 $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); dailyGift(); } });
+// zapis automatyczny: przy wyjściu z gry (zamknięcie, przełączenie aplikacji, zablokowanie ekranu) i co 10 s
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else { render(); dailyGift(); } });
+window.addEventListener('pagehide', save);
+window.addEventListener('beforeunload', save);
+setInterval(save, 10 * S);
+// prośba, żeby przeglądarka nie usuwała zapisu gry przy porządkowaniu pamięci
+navigator.storage?.persist?.().catch(() => {});
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 
 function welcome() {
